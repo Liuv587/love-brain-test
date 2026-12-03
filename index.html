@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恋爱脑深度诊断室 · 清醒指数测试与康复处方</title>
+  <style>
+    :root {
+      --bg-top: #fffaf7;
+      --bg-bottom: #fceff2;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-soft: #fff6f7;
+      --border: rgba(208, 134, 152, 0.22);
+      --border-strong: rgba(200, 75, 107, 0.42);
+      --primary: #c94b6b;
+      --primary-dark: #a63553;
+      --primary-soft: #fde8ee;
+      --coral: #e77c72;
+      --sage: #3f8a75;
+      --sage-soft: #e9f6f1;
+      --amber: #c77d2b;
+      --amber-soft: #fef4e6;
+      --ink: #2b2126;
+      --ink-secondary: #685860;
+      --ink-muted: #98868f;
+      --shadow-card: 0 18px 45px rgba(173, 84, 111, 0.10), 0 2px 10px rgba(173, 84, 111, 0.05);
+      --shadow-btn: 0 10px 24px rgba(201, 75, 107, 0.28);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(249, 198, 211, 0.42) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(252, 214, 194, 0.38) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(232, 193, 214, 0.30) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 56px;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Header brand bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 0 6px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--coral));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(201, 75, 107, 0.25);
+    }
+
+    .top-tag {
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Welcome Screen */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3px;
+      height: 8px;
+      background: rgba(231, 124, 114, 0.24);
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .feature-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .feature-item h4 {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .feature-item p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+    }
+
+    .meta-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 14px 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--coral) 100%);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(201, 75, 107, 0.34);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Quiz Screen */
+    .quiz-header {
+      margin-bottom: 24px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .quiz-dim-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .quiz-counter {
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .quiz-counter strong {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #f3e4e8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--coral));
+      border-radius: 999px;
+      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-box {
+      min-height: 360px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .question-box.switching {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+
+    .question-title {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 3.6vw, 24px);
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .question-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .option-btn:hover {
+      border-color: rgba(201, 75, 107, 0.55);
+      background: #fff9fa;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(201, 75, 107, 0.08);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #fff3f6 0%, #fff9f6 100%);
+      box-shadow: 0 8px 20px rgba(201, 75, 107, 0.14);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f7ecef;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-text {
+      font-size: 15px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quiz-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Analyzing Screen */
+    .analyzing-wrap {
+      text-align: center;
+      padding: 46px 16px;
+    }
+
+    .pulse-ring {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-soft), #fff2ec);
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      position: relative;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201, 75, 107, 0.25); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(201, 75, 107, 0); }
+    }
+
+    .analyzing-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .analyzing-step {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      min-height: 24px;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      text-align: center;
+      padding-bottom: 26px;
+      border-bottom: 1px dashed var(--border-strong);
+      margin-bottom: 26px;
+    }
+
+    .report-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .gauge-container {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 16px;
+    }
+
+    .gauge-svg {
+      width: 176px;
+      height: 176px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: #f3e4e8;
+      stroke-width: 12;
+    }
+
+    .gauge-fg {
+      fill: none;
+      stroke: url(#gaugeGrad);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 452.39;
+      stroke-dashoffset: 452.39;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-score {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gauge-score small {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .gauge-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .result-level {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 4.5vw, 30px);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .result-subtitle {
+      font-size: 14.5px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .result-tag {
+      font-size: 12.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+    }
+
+    .result-summary {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      text-align: left;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Section Title */
+    .section-block {
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Radar + Dimension Bars */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .radar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dim-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dim-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      margin-bottom: 5px;
+    }
+
+    .dim-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dim-badge {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .dim-badge.low {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .dim-badge.mid {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .dim-badge.high {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .dim-track {
+      height: 8px;
+      background: #f5ebee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dim-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dim-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Prescription Card (治疗处方笺) */
+    .rx-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf9 100%);
+      border: 1.5px solid rgba(63, 138, 117, 0.28);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(63, 138, 117, 0.08);
+    }
+
+    .rx-header {
+      background: linear-gradient(135deg, #2f6f5e 0%, #4b947f 100%);
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rx-symbol {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.95;
+    }
+
+    .rx-head-text h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .rx-head-text p {
+      font-size: 12.5px;
+      opacity: 0.88;
+    }
+
+    .rx-body {
+      padding: 22px;
+    }
+
+    .root-cause-box {
+      background: #fff4f6;
+      border: 1px solid rgba(201, 75, 107, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .root-cause-box strong {
+      color: var(--primary-dark);
+    }
+
+    .rx-stage {
+      margin-bottom: 20px;
+    }
+
+    .rx-stage:last-child {
+      margin-bottom: 0;
+    }
+
+    .rx-stage-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .stage-pill {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .stage-pill.urgent {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .stage-pill.daily {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .stage-pill.long {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .rx-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rx-list li {
+      background: #fff;
+      border: 1px solid rgba(63, 138, 117, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .rx-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .rx-list li b {
+      color: var(--ink);
+    }
+
+    /* Interactive Checklist */
+    .checklist-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    .check-item:hover {
+      background: var(--surface-soft);
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--sage);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .check-progress {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--sage);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Quote Card */
+    .quote-card {
+      background: linear-gradient(135deg, #fff3f6 0%, #fff8f2 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .quote-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .mini-btn {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Actions */
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .action-bar .btn-restart {
+      grid-column: 1 / -1;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(43, 33, 38, 0.92);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px 12px 44px;
+      }
+
+      .card {
+        padding: 24px 18px;
+        border-radius: 22px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .rx-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot">醒</span>
+        <span>恋爱脑深度诊断室</span>
+      </div>
+      <span class="top-tag">自我觉察 · 情感处方</span>
+    </header>
+
+    <main class="card">
+      <!-- 1. Welcome Screen -->
+      <section id="screen-welcome" class="screen active">
+        <div class="hero-badge">🩺 12道真实恋爱场景 · 四维画像 + 对症治疗处方</div>
+        <h1 class="hero-title">测一测你的<span>「恋爱脑」</span>浓度有多高？</h1>
+        <p class="hero-desc">
+          认真去爱从来不是缺点，但如果一段关系开始吞噬你的情绪、底线和自我价值，就需要及时踩刹车。
+          通过 12 道贴近现实的恋爱抉择题，帮你看清自己在亲密关系里的真实状态，并生成一份专属「清醒康复处方」。
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🫀</div>
+            <div>
+              <h4>情绪依附度</h4>
+              <p>你的喜怒哀乐是否被对方的一条消息牵着走</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🧭</div>
+            <div>
+              <h4>自我边界感</h4>
+              <p>恋爱后是否还能保住朋友、爱好与独立生活</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔍</div>
+            <div>
+              <h4>理性判断力</h4>
+              <p>面对敷衍、画饼和越界行为时的识别与止损能力</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✨</div>
+            <div>
+              <h4>自我价值感</h4>
+              <p>你是在平等相爱，还是在靠委曲求全换取被爱</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-strip">
+          <span>⏱ 预计耗时：约 2 分钟</span>
+          <span>🔒 本地运行：不上传任何隐私数据</span>
+          <span>💊 附带：专属分阶段治疗建议与清醒清单</span>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="btn-start">
+          开始诊断我的恋爱脑指数 →
+        </button>
+      </section>
+
+      <!-- 2. Quiz Screen -->
+      <section id="screen-quiz" class="screen">
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <span class="quiz-dim-pill" id="quiz-dim-label">维度评估</span>
+            <span class="quiz-counter"><strong id="quiz-current">1</strong> / <span id="quiz-total">12</span></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="question-box" id="question-box">
+          <h2 class="question-title" id="question-title"></h2>
+          <p class="question-sub">请凭第一直觉选择最符合你真实状态的选项（没有标准答案）</p>
+          <div class="options-list" id="options-list"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-ghost" id="btn-prev">← 上一题</button>
+          <span class="quiz-hint">点击选项后自动进入下一题</span>
+        </div>
+      </section>
+
+      <!-- 3. Analyzing Screen -->
+      <section id="screen-analyzing" class="screen">
+        <div class="analyzing-wrap">
+          <div class="pulse-ring">🩺</div>
+          <h2 class="analyzing-title">正在生成你的恋爱脑诊断报告</h2>
+          <p class="analyzing-step" id="analyzing-step">正在评估四维亲密关系数据...</p>
+        </div>
+      </section>
+
+      <!-- 4. Result Screen -->
+      <section id="screen-result" class="screen">
+        <div class="result-hero">
+          <div class="report-stamp">LOVE-BRAIN DIAGNOSTIC REPORT</div>
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c94b6b" />
+                  <stop offset="100%" stop-color="#e77c72" />
+                </linearGradient>
+              </defs>
+              <circle class="gauge-bg" cx="80" cy="80" r="72"></circle>
+              <circle class="gauge-fg" id="gauge-fg" cx="80" cy="80" r="72"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-score"><span id="score-num">0</span><small>%</small></div>
+              <div class="gauge-label">恋爱脑浓度</div>
+            </div>
+          </div>
+
+          <h2 class="result-level" id="result-level"></h2>
+          <p class="result-subtitle" id="result-subtitle"></p>
+          <div class="tag-row" id="result-tags"></div>
+          <div class="result-summary" id="result-summary"></div>
+        </div>
+
+        <!-- 四维诊断画像 -->
+        <div class="section-block">
+          <div class="section-head">
+            <h3 class="section-title">📊 四维失衡画像</h3>
+            <span class="section-note">分数越高代表该维度越容易“上头”</span>
+          </div>
+          <div class="analysis-grid">
+            <div class="radar-wrap" id="radar-wrap"></div>
+            <div class="dim-bars" id="dim-bars"></div>
+          </div>
+        </div>
+
+        <!-- 专属治疗建议（处方笺） -->
+        <div class="section-block">
+          <div class="section-head">
+            <h3 class="section-title">💊 专属「恋爱脑康复处方笺」</h3>
+            <span class="section-note">根据你的高分维度定制</span>
+          </div>
+          <div class="rx-card">
+            <div class="rx-header">
+              <div class="rx-head-text">
+                <h3 id="rx-title">对症清醒方案</h3>
+                <p id="rx-sub">由浅入深 · 从情绪急救到重建自我内核</p>
+              </div>
+              <div class="rx-symbol">℞</div>
+            </div>
+            <div class="rx-body">
+              <div class="root-cause-box" id="root-cause-box"></div>
+
+              <div class="rx-stage">
+                <div class="rx-stage-title">
+                  <span class="stage-pill urgent">阶段一 · 急性期急救</span>
+                  <span>下次瞬间上头时，立刻这么做</span>
+                </div>
+                <ul class="rx-list" id="rx-urgent"></ul>
+              </div>
+
+              <div class="rx-stage">
+                <div class="rx-stage-title">
+                  <span class="stage-pill daily">阶段二 · 21天脱敏训练</span>
+                  <span>针对你最薄弱维度的日常练习</span>
+                </div>
+                <ul class="rx-list" id="rx-daily"></ul>
+              </div>
+
+              <div class="rx-stage">
+                <div class="rx-stage-title">
+                  <span class="stage-pill long">阶段三 · 长期免疫指南</span>
+                  <span>彻底戒掉内耗的底层心态</span>
+                </div>
+                <ul class="rx-list" id="rx-long"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 清醒打卡清单 -->
+        <div class="section-block">
+          <div class="section-head">
+            <h3 class="section-title">✅ 今日清醒微行动打卡</h3>
+            <span class="section-note">勾选你准备从今天开始做到的事</span>
+          </div>
+          <div class="checklist-card">
+            <div id="checklist-items"></div>
+            <div class="check-progress" id="check-progress">已立下 0 / 4 个清醒约定</div>
+          </div>
+        </div>
+
+        <!-- 清醒语录 -->
+        <div class="section-block">
+          <div class="quote-card">
+            <div class="quote-text" id="quote-text"></div>
+            <div class="quote-footer">
+              <span>✨ 每日清醒护身符</span>
+              <button class="mini-btn" id="btn-next-quote">换一句清醒语录</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-bar">
+          <button class="btn btn-primary" id="btn-copy">📋 复制诊断结果</button>
+          <button class="btn btn-secondary" id="btn-poster">🖼 保存结果海报</button>
+          <button class="btn btn-secondary btn-restart" id="btn-restart">↻ 重新测试一次</button>
+        </div>
+
+        <p class="disclaimer">
+          温馨提示：本测试用于亲密关系中的自我觉察与娱乐参考，不构成专业心理医疗诊断。<br />
+          真正健康的爱，是你在爱别人的同时，依然把 100% 的底气留给自己。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="poster-canvas" width="900" height="1260" style="display:none;"></canvas>
+
+  <script>
+    // ========================
+    // 1. 维度定义与题库（12题，每维度3题，每题0-3分）
+    // ========================
+    const DIMENSIONS = {
+      emotion: {
+        key: "emotion",
+        name: "情绪依附度",
+        short: "情绪依附",
+        desc: "情绪是否容易被对方的态度、回复速度所左右",
+        cause: "你习惯把“安全感开关”交到对方手里，对方的冷热变化会直接触发你的焦虑反应。",
+        dailyTips: [
+          "<b>设置“消息免打扰专注块”</b>：每天至少留出 2 小时将对方聊天框折叠或静音，强迫大脑练习把注意力拉回手头的事。",
+          "<b>建立情绪分流清单</b>：写下 5 件不依赖伴侣就能让你开心的小事（运动、看剧、约饭、听歌、泡澡），情绪低落时优先从清单里选。",
+          "<b>给焦虑设“延迟核实机制”</b>：对方没回消息时，先默念“他在忙，不是不爱了”，3 小时内不连环追问、不脑补小作文。"
+        ]
+      },
+      boundary: {
+        key: "boundary",
+        name: "自我边界感",
+        short: "边界退让",
+        desc: "恋爱后是否容易牺牲个人空间、社交圈与原则底线",
+        cause: "你在关系中容易不断退让自己的时间和底线，误以为“无条件配合”才能留住对方。",
+        dailyTips: [
+          "<b>实行“闺蜜/独处日不可撤销制”</b>：提前和朋友约好或留给自己的时间，除非紧急状况，绝不因为伴侣临时邀约而放鸽子。",
+          "<b>每周练习说一次温和的“不”</b>：从一件小事开始拒绝不舒服的安排，例如“今天我有点累，想自己待会儿，明天再见”。",
+          "<b>保留 30% 的独立生活半径</b>：维持至少一项只属于你自己的兴趣或社交圈，不向对方事无巨细地报备所有行踪。"
+        ]
+      },
+      rational: {
+        key: "rational",
+        name: "理性判断力",
+        short: "滤镜过重",
+        desc: "面对敷衍、画饼或原则性问题时的辨别与止损能力",
+        cause: "你太容易用“他只是不懂表达”“他以后会改的”来替对方找借口，导致沉没成本越滚越大。",
+        dailyTips: [
+          "<b>建立“行为记账本”（只看事实，不听台词）</b>：把对方说的好听话全部屏蔽，每周只记录他实际为你做过哪些具体行动。",
+          "<b>使用“闺蜜视角置换法”</b>：每当纠结要不要原谅时，问自己：“如果我最好的闺蜜遇到一模一样的事，我会劝她分还是劝她忍？”",
+          "<b>提前写下 3 条不可触碰的红线</b>：白纸黑字写清楚（如冷暴力、劈腿、贬低打压），一旦触线直接执行退出机制，不谈感情只讲规则。"
+        ]
+      },
+      selfworth: {
+        key: "selfworth",
+        name: "自我价值感",
+        short: "自我矮化",
+        desc: "是否容易自我怀疑，或把“被爱”当成人生价值的唯一证明",
+        cause: "你潜意识里把对方的认可当成了衡量自身价值的尺子，一旦关系出现波动就习惯先反省自己不够好。",
+        dailyTips: [
+          "<b>每天写 3 条“去恋爱化”的自我肯定</b>：记录今天你在工作、学习、审美、照顾自己上的闪光点，提醒自己你的魅力与谁爱不爱你无关。",
+          "<b>停止过度讨好与“保姆式付出”</b>：先问自己“我做这件事开心吗”，而不是“做了他会不会更爱我”。不求回报的透支只会换来廉价感。",
+          "<b>把精力投资在可复利的事情上</b>：健身、考证、攒钱、提升技能——任何时候，能让你底气十足的永远是自己手里握着的筹码。"
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        dim: "emotion",
+        title: "对方已经五六个小时没回你微信，但你看到他朋友圈刚给别人点了赞，你的第一反应是？",
+        options: [
+          { text: "无所谓，可能随手刷了一下忘了回，我先忙自己的事", score: 0 },
+          { text: "心里有点小嘀咕，过会儿顺口问一句“今天很忙呀？”", score: 1 },
+          { text: "瞬间心情跌落谷底，反复点开聊天框，纠结要不要发消息试探", score: 2 },
+          { text: "彻底无心做事，脑补出他变心、厌烦的十种剧情，甚至想发长文质问", score: 3 }
+        ]
+      },
+      {
+        dim: "boundary",
+        title: "周末你早就和好朋友约好逛街吃饭，出发前两小时对象突然说想见你，你会怎么选？",
+        options: [
+          { text: "明确拒绝对象，按原计划陪朋友，另外再约时间见他", score: 0 },
+          { text: "先陪朋友把饭吃了，晚上有空再看情况见对象", score: 1 },
+          { text: "很纠结，最后大概率找借口推掉朋友，跑去陪对象", score: 2 },
+          { text: "几乎不犹豫就鸽了朋友，觉得对象难得主动找我，必须排第一位", score: 3 }
+        ]
+      },
+      {
+        dim: "rational",
+        title: "如果对方犯了比较严重的原则性错误，但事后哭着认错、送礼物并保证绝不再犯，你会？",
+        options: [
+          { text: "底线就是底线，道歉不影响我果断止损离开", score: 0 },
+          { text: "先冷处理观察很久，绝不因为一时心软就翻篇", score: 1 },
+          { text: "虽然很委屈，但看他态度诚恳还是会心软原谅，默默祈祷他真能改", score: 2 },
+          { text: "立刻原谅甚至反过来安慰他，觉得“他哭了说明他心里还是爱我的”", score: 3 }
+        ]
+      },
+      {
+        dim: "selfworth",
+        title: "在一段关系里，对方突然比前阵子冷淡了一些，你潜意识里最先冒出的念头是？",
+        options: [
+          { text: "先观察他是不是最近工作/生活累了，同时该干嘛干嘛", score: 0 },
+          { text: "找个合适的时机直接沟通，问清楚最近是不是有什么问题", score: 1 },
+          { text: "开始反思是不是自己最近哪句话说错了、不够温柔体贴", score: 2 },
+          { text: "极度恐慌，觉得自己不够优秀，想拼命对他更好来挽回他的热情", score: 3 }
+        ]
+      },
+      {
+        dim: "emotion",
+        title: "如果和另一半吵架冷战了，你接下来一整天的学习、工作或生活状态会怎样？",
+        options: [
+          { text: "情绪会有点影响，但该做的工作和计划照常高质量完成", score: 0 },
+          { text: "效率稍微下降，不过忙起来之后能暂时把吵架的事放一边", score: 1 },
+          { text: "完全静不下心，每隔几分钟就看手机，整天都在内耗和难过", score: 2 },
+          { text: "吃不下睡不着，彻底停摆，只要他不哄我，我什么事都干不了", score: 3 }
+        ]
+      },
+      {
+        dim: "boundary",
+        title: "进入一段恋情后，你原本的兴趣爱好、独处时间或职业/学业规划通常会发生什么变化？",
+        options: [
+          { text: "基本保持原节奏，好的爱情应该让彼此变得更优秀", score: 0 },
+          { text: "会腾出一部分时间约会，但核心目标和主线规划绝不动摇", score: 1 },
+          { text: "不知不觉把重心偏向他，自己的计划常常为配合他而一推再推", score: 2 },
+          { text: "满脑子都是和他相关的事，甚至愿意为了他放弃原本很好的发展机会", score: 3 }
+        ]
+      },
+      {
+        dim: "rational",
+        title: "身边好几个清醒的好朋友都认真提醒你“这个人对你不够好、不太靠谱”，你的反应是？",
+        options: [
+          { text: "高度重视，跳出来用旁观者视角重新审视这段关系", score: 0 },
+          { text: "心里会记下来，之后更加留意观察对方的实际行为", score: 1 },
+          { text: "嘴上附和，心里却替他辩解“你们不了解他，他私下其实挺好的”", score: 2 },
+          { text: "觉得朋友在挑拨离间，甚至开始疏远朋友，只想证明他们看错了", score: 3 }
+        ]
+      },
+      {
+        dim: "selfworth",
+        title: "当你为对方花了很多心思和时间，但对方表现得习以为常、甚至有点不耐烦时，你会？",
+        options: [
+          { text: "立刻收回多余的付出，并直接表达我的感受，不伺候大爷", score: 0 },
+          { text: "心里不舒服，之后减少单方面付出，看他会不会主动回应", score: 1 },
+          { text: "虽然委屈，但觉得既然爱他就别计较那么多，下次继续对他好", score: 2 },
+          { text: "怀疑是不是自己付出的方式不对，试图更卑微、更体贴地迎合他", score: 3 }
+        ]
+      },
+      {
+        dim: "emotion",
+        title: "回想一下，你开心和难过的来源中，有多大比例是由“感情状态”直接决定的？",
+        options: [
+          { text: "不到 20%，我的快乐来源很丰富，事业、朋友、独处都能让我满足", score: 0 },
+          { text: "大概 40% 左右，感情顺会加分，但不顺也不会毁掉我的生活", score: 1 },
+          { text: "差不多 70%，只要感情里有一点风吹草动，整个世界都灰暗了", score: 2 },
+          { text: "几乎 90% 以上，他一句夸奖我能开心三天，他皱个眉我能难过一周", score: 3 }
+        ]
+      },
+      {
+        dim: "boundary",
+        title: "当对方提出一个让你不太舒服、违背你习惯的要求（比如查手机、限制穿搭或社交），你会？",
+        options: [
+          { text: "坚定拒绝并亮明底线，尊重是亲密关系的基本前提", score: 0 },
+          { text: "和他严肃讨论为什么这么要求，绝不轻易让渡自己的自由", score: 1 },
+          { text: "虽然不情愿，但为了不吵架、让他安心，通常会妥协配合", score: 2 },
+          { text: "甚至觉得“他管我是因为太在乎我了”，心甘情愿照做", score: 3 }
+        ]
+      },
+      {
+        dim: "rational",
+        title: "面对对方很会说甜言蜜语、频繁画“大饼”（比如“以后一定给你买/带你去”），但当下很少落地行动，你通常会？",
+        options: [
+          { text: "完全免疫，只看实际投入和行动，空头支票一律当废纸", score: 0 },
+          { text: "听听开心一下，但心里门清，不会因此降低对他的考察标准", score: 1 },
+          { text: "明知可能兑现不了，但当下听着很心动，还是会一次次相信", score: 2 },
+          { text: "非常吃这一套，光凭他描绘的未来就能支撑自己忍受当下的所有委屈", score: 3 }
+        ]
+      },
+      {
+        dim: "selfworth",
+        title: "在内心深处，你觉得“一段亲密关系”在你整个人生中扮演着什么角色？",
+        options: [
+          { text: "锦上添花的甜点，有则更甜，没有我依然活得精彩自洽", score: 0 },
+          { text: "重要的人生拼图之一，但和自我成长、友情、财务独立同样重要", score: 1 },
+          { text: "非常核心的支柱，没有对象或者不被爱的时候总觉得人生缺了一大块", score: 2 },
+          { text: "几乎是全部意义，只有被一个人坚定偏爱时，我才觉得自己有价值", score: 3 }
+        ]
+      }
+    ];
+
+    // ========================
+    // 2. 五级诊断结果配置
+    // ========================
+    const LEVELS = [
+      {
+        min: 0, max: 20,
+        title: "Lv.1 人间清醒大女主",
+        subtitle: "理性自主型 · 恋爱脑天然免疫体质",
+        tags: ["#主线极其清晰", "#边界感拉满", "#爱人先爱己", "#渣男退散"],
+        summary: "恭喜你！你拥有非常健康的亲密关系观。你享受爱情带来的心动与陪伴，但从未交出自己的人生方向盘。你分得清“真心”与“画饼”，懂得及时止损，也知道真正的安全感只能自己给。继续保持这份松弛与底气，你值得旗鼓相当的高质量感情。",
+        rxTitle: "防反弹维稳与高质量恋爱指南",
+        rxSub: "状态优秀 · 保持松弛，无需过度防御",
+        urgent: [
+          "<b>保持觉察，但不必过度戒备</b>：理性是你的盔甲，遇到真正真诚、双向奔赴的人时，也可以允许自己适当卸下防备、体验心动的柔软。",
+          "<b>把“及时沟通”放在“默默扣分”前面</b>：清醒的女生有时容易在心里直接判死刑，偶尔把需求说出口，能筛选出真正愿意配合你的伴侣。"
+        ],
+        long: [
+          "<b>坚持“筛选思维”而非“改造思维”</b>：你已经做得很好，未来继续只和同频、情绪稳定的人建立深度链接。",
+          "<b>把这份清醒分享给身边的朋友</b>：你很适合成为闺蜜圈里的“人间清醒军师”，在帮别人看清局势时也能巩固自己的定力。"
+        ],
+        checklist: [
+          "今天为自己做一件单纯让自己开心的小事",
+          "遇到欣赏的人时，允许自己坦然表达好感但不丢掉节奏",
+          "保持每周至少一次独立运动或深度学习的习惯",
+          "记住：好的关系是两个完整的人并肩看世界"
+        ]
+      },
+      {
+        min: 21, max: 40,
+        title: "Lv.2 微糖理智派",
+        subtitle: "轻度感性型 · 偶尔上头，但关键时刻刹得住车",
+        tags: ["#感性又带点清醒", "#微糖刚刚好", "#偶有小内耗", "#可盐可甜"],
+        summary: "你的恋爱脑浓度处于非常可爱的“微糖”区间。恋爱时你会投入真心、偶尔因为对方的小举动暗自情绪波动，但底层的理智和自我还在运转。只要不遇到特别擅长情绪操控的高手，你通常都能在受伤前拉住自己。",
+        rxTitle: "轻度上头预防与边界加固处方",
+        rxSub: "微调即可 · 防止小委屈积累成大内耗",
+        urgent: [
+          "<b>启用“30分钟冷静法则”</b>：当你因为对方一句话感到委屈或想发长文解释时，先放下手机去做别的事 30 分钟，大多数上头情绪都会自动退潮。",
+          "<b>区分“事实”和“脑补”</b>：拿张纸左边写客观事实（如“他 3 小时没回”），右边写你的猜测，只针对左边的事实做判断。"
+        ],
+        long: [
+          "<b>守住“情绪独立”的底线</b>：允许自己恋爱时撒娇依赖，但绝不把日常的幸福感完全外包给另一个人。",
+          "<b>定期给关系做“体检”</b>：每隔两三个月问自己一次：“这段关系里，我是越来越舒展，还是越来越小心翼翼？”"
+        ],
+        checklist: [
+          "对方没秒回时，先放下手机专注完成自己手头的一件事",
+          "不舒服的时候直接温和表达需求，不憋着生闷气",
+          "这周一定要和闺蜜或自己独处，享受不谈恋爱的快乐",
+          "在备忘录写下自己的 3 条恋爱底线，绝不轻易松口"
+        ]
+      },
+      {
+        min: 41, max: 60,
+        title: "Lv.3 半糖摇摆体",
+        subtitle: "中度恋爱脑 · 理智与上头在脑海里反复拉扯",
+        tags: ["#嘴上说分心里舍不得", "#间歇性清醒", "#容易心软", "#情绪过山车"],
+        summary: "你是典型的“间歇性清醒，持续性心软”。道理其实你全都懂，分析起别人的感情头头是道，可一旦轮到自己，只要对方稍微给点甜头、说几句软话，你刚刚筑起的防线就会瞬间瓦解。你的核心消耗不在于爱得多深，而在于反复拉扯带来的精神内耗。",
+        rxTitle: "戒断反刍内耗 · 强化止损力处方",
+        rxSub: "中度干预 · 把“懂道理”变成“做得到”",
+        urgent: [
+          "<b>立下“绝不凌晨做决定”铁律</b>：深夜多巴胺下降、孤单感放大，是心软复联和发小作文的高发期。晚上 11 点后有情绪波动，直接睡觉，天亮再看。",
+          "<b>启动“物理隔离 15 分钟”</b>：上头想妥协或追问时，把手机扔到另一个房间，去洗把冷水脸或做 20 个深蹲，打断情绪惯性。",
+          "<b>拨打“清醒闺蜜急救热线”</b>：不要一个人闷在房间里替他找借口，把事情原原本本讲给最理性的朋友听，借她的眼睛帮你降噪。"
+        ],
+        long: [
+          "<b>彻底戒掉“圣母心”和“改造欲”</b>：不要爱上一个人的“潜力”和“幻想版本”，你只能决定要不要接受他现在真实的模样。",
+          "<b>把关注点从“他爱不爱我”转向“我舒不舒服”</b>：前者会让你越来越卑微，后者会让你瞬间找回主动权。",
+          "<b>建立“多元快乐资产配置”</b>：就像理财不能把钱全押在一只股票上，把情感寄托分散到事业、友情、爱好和家人中，单点波动才不会让你崩盘。"
+        ],
+        checklist: [
+          "从今天起，晚上 11 点后不再发任何情绪化长文或试探消息",
+          "拿备忘录记下对方最近做过的 3 件实际行动（不含口头承诺）",
+          "拒绝一次让你感到勉强的小要求，感受守住边界的爽感",
+          "把手机屏保或置顶备忘录换成一句提醒自己清醒的话"
+        ]
+      },
+      {
+        min: 61, max: 80,
+        title: "Lv.4 浓糖上头体质",
+        subtitle: "重度恋爱脑 · 极易在亲密关系中交出自我主权",
+        tags: ["#为爱冲锋战士", "#滤镜八百米厚", "#委屈自己成全对方", "#急需回血"],
+        summary: "警报拉响！你的恋爱脑浓度已经偏高。你是一个极其深情、愿意全身心投入的女孩，这份真诚本身非常珍贵，但它也让你在感情里处于高风险位——你很容易把伴侣当成生活的全部中心，不断向下兼容对方的敷衍与越界，最后爱得满身疲惫，对方却习以为常。",
+        rxTitle: "重度上头脱敏 · 夺回人生主导权处方",
+        rxSub: "重点治疗 · 先救自己，再谈爱情",
+        urgent: [
+          "<b>立即执行“24小时情绪冷冻术”</b>：无论对方是冷暴力、画大饼还是道歉求原谅，统统回复“我需要一点时间想想”，强制隔绝 24 小时后再做回应。",
+          "<b>建立“下头瞬间档案馆”</b>：在手机里建一个加密笔记，专门记录他让你委屈、敷衍、不尊重你的具体细节。每次上头想原谅时，强制朗读三遍。",
+          "<b>停止一切“自我归因”</b>：下次难过时立刻叫停“是不是我不够好”的念头，换成“他这样做让我很不舒服，是他处理得不够好”。"
+        ],
+        long: [
+          "<b>用“能量守恒”重新评估关系</b>：如果一段感情消耗了你 80% 的精力和自信，只给了你 20% 的廉价甜蜜，它不是良缘，是情绪吸血鬼。",
+          "<b>戒断“靠付出换偏爱”的执念</b>：人性往往不珍惜轻易得到、毫无底线的顺从。学会把你对他付出的精力，先拿出一半来好好打扮自己、提升收入、享受生活。",
+          "<b>重建主体性：你才是自己人生的第一主角</b>：伴侣只是旅途中的同行者，能同频就一起走，不同路就体面下车，绝不为任何人放弃自己的主线任务。"
+        ],
+        checklist: [
+          "现在就在手机里新建一份《真实记录本》，只记事实不加滤镜",
+          "把对方聊天框取消置顶、关闭特别关心提示音，坚持 7 天",
+          "本周专门抽出一个半天，不聊感情，只做提升自己的事（学习/运动/变美）",
+          "默念三遍：我的真心很贵，只给同样懂得珍惜和双向奔赴的人"
+        ]
+      },
+      {
+        min: 81, max: 100,
+        title: "Lv.5 恋爱脑晚期“重症患者”",
+        subtitle: "全糖沉溺型 · 请立刻启动「人间清醒自救计划」",
+        tags: ["#王宝钏挖野菜预备役", "#极度渴望被爱", "#自我严重失血", "#马上需要急救"],
+        summary: "抱抱你！高分并不代表你“傻”，恰恰说明你内心非常渴望被坚定地爱与接纳，所以愿意毫无保留地交出自己。但残酷的真相是：越是卑微讨好、丢掉自我，越容易吸引消耗你的人。现在最重要的不是研究怎么让他更爱你，而是立刻把流向别人的爱和精力，全部抽回来抢救你自己！",
+        rxTitle: "紧急清醒抢救 · 重塑自我内核处方",
+        rxSub: "强效干预 · 21天戒断情感依赖计划",
+        urgent: [
+          "<b>立刻启动“信息断舍离”</b>：取消置顶、关闭消息提示、停止视奸对方的社交动态和点赞记录——你越频繁刷新，大脑就越像成瘾一样失控。",
+          "<b>执行“付出急刹车”</b>：从今天起暂停一切单方面倒贴、委屈求全和主动求和。你退后一步，才能看清对方到底是奔向你，还是本来就没那么在乎你。",
+          "<b>强制回归现实锚点</b>：情绪崩溃时，立刻出门晒太阳、快走 30 分钟、吃顿热饭或找信任的家人朋友倾诉，先照顾好身体，再处理感情。"
+        ],
+        long: [
+          "<b>疗愈底层“缺爱模式”</b>：恋爱脑的本质往往不是太爱对方，而是内在极度缺爱，想通过抓住一个人来填补空虚。试着像照顾最珍贵的女儿一样照顾自己，把缺失的爱亲手补给自己。",
+          "<b>制定“90天自我重启计划”</b>：挑一个能立刻看到正反馈的目标（比如存下一笔独立基金、学会一项技能、规律健身三个月），当你亲眼看到自己变强，对渣男和烂桃花的免疫力会自动拉满。",
+          "<b>必要时寻求专业支持</b>：如果你发现自己反复陷入消耗型关系、明知痛苦却无法抽离，找一位专业心理咨询师聊一聊，是非常酷且高效的自我投资。"
+        ],
+        checklist: [
+          "立刻取消对方的微信置顶与特别提示，夺回手机控制权",
+          "写下 5 件“如果没有谈恋爱，我原本最想为自己做的事”",
+          "承诺未来一周内，绝不为了迎合对方而取消自己的安排或底线",
+          "对着镜子认真对自己说一句：就算此刻没人爱我，我也依然值得被好好对待"
+        ]
+      }
+    ];
+
+    const QUOTES = [
+      "爱情是生活的锦上添花，而不是你交出人生方向盘的理由。",
+      "一个人爱不爱你，不用去猜、不用去试探，你感受到的委屈和不安，本身就是答案。",
+      "真正健康的爱，是让你越来越舒展自信，而不是每天对着手机反复内耗。",
+      "别爱一个人的画饼和潜力，只看他此刻手里实实在在递给你的东西。",
+      "你永远不需要通过委屈自己、降低底线，去换取一个本就该珍惜你的人的爱。",
+      "把原本用来盯着他回不回消息的时间，拿去赚钱、读书、变美，你会发现世界大得很。",
+      "心软是给懂得珍惜的人准备的，面对消耗你的人，果断止损才是最高级的善良。",
+      "先成为自己最稳固的靠山，再迎接那个与你并肩同行的伴侣。"
+    ];
+
+    // ========================
+    // 3. 状态管理
+    // ========================
+    let currentIndex = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lastReport = null;
+    let currentQuoteIdx = 0;
+
+    const screens = {
+      welcome: document.getElementById("screen-welcome"),
+      quiz: document.getElementById("screen-quiz"),
+      analyzing: document.getElementById("screen-analyzing"),
+      result: document.getElementById("screen-result")
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    // ========================
+    // 4. 答题流程
+    // ========================
+    function renderQuestion(index, animate = false) {
+      const q = QUESTIONS[index];
+      const box = document.getElementById("question-box");
+      const updateDOM = () => {
+        document.getElementById("quiz-dim-label").textContent = "评估维度 · " + DIMENSIONS[q.dim].name;
+        document.getElementById("quiz-current").textContent = index + 1;
+        document.getElementById("quiz-total").textContent = QUESTIONS.length;
+        document.getElementById("progress-fill").style.width = ((index + 1) / QUESTIONS.length * 100) + "%";
+        document.getElementById("question-title").textContent = `${index + 1}. ${q.title}`;
+        document.getElementById("btn-prev").style.visibility = index === 0 ? "hidden" : "visible";
+
+        const letters = ["A", "B", "C", "D"];
+        const list = document.getElementById("options-list");
+        list.innerHTML = "";
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (answers[index] === optIdx ? " selected" : "");
+          btn.innerHTML = `
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span class="option-text">${opt.text}</span>
+          `;
+          btn.addEventListener("click", () => handleSelect(index, optIdx, btn));
+          list.appendChild(btn);
+        });
+      };
+
+      if (animate) {
+        box.classList.add("switching");
+        setTimeout(() => {
+          updateDOM();
+          box.classList.remove("switching");
+        }, 160);
+      } else {
+        updateDOM();
+      }
+    }
+
+    let selectLock = false;
+    function handleSelect(qIdx, optIdx, btnEl) {
+      if (selectLock) return;
+      selectLock = true;
+      answers[qIdx] = optIdx;
+      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+
+      setTimeout(() => {
+        selectLock = false;
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex, true);
+        } else {
+          startAnalyzing();
+        }
+      }, 240);
+    }
+
+    function startAnalyzing() {
+      showScreen("analyzing");
+      const steps = [
+        "正在计算恋爱脑总浓度指数...",
+        "正在拆解情绪依附、边界感、理性与自我价值四维模型...",
+        "正在根据你的薄弱维度匹配「康复治疗处方」..."
+      ];
+      const stepEl = document.getElementById("analyzing-step");
+      let i = 0;
+      stepEl.textContent = steps[0];
+      const timer = setInterval(() => {
+        i++;
+        if (i < steps.length) {
+          stepEl.textContent = steps[i];
+        } else {
+          clearInterval(timer);
+          const report = computeReport();
+          lastReport = report;
+          renderReport(report);
+          showScreen("result");
+        }
+      }, 520);
+    }
+
+    // ========================
+    // 5. 计算诊断报告
+    // ========================
+    function computeReport() {
+      const dimScores = { emotion: 0, boundary: 0, rational: 0, selfworth: 0 };
+      const dimMax = { emotion: 0, boundary: 0, rational: 0, selfworth: 0 };
+
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = answers[idx] ?? 0;
+        dimScores[q.dim] += q.options[chosen].score;
+        dimMax[q.dim] += 3;
+      });
+
+      const totalScore = Object.values(dimScores).reduce((a, b) => a + b, 0);
+      const totalMax = Object.values(dimMax).reduce((a, b) => a + b, 0);
+      const percent = Math.round((totalScore / totalMax) * 100);
+
+      const dims = Object.keys(DIMENSIONS).map(key => {
+        const pct = Math.round((dimScores[key] / dimMax[key]) * 100);
+        return {
+          ...DIMENSIONS[key],
+          raw: dimScores[key],
+          max: dimMax[key],
+          percent: pct
+        };
+      });
+
+      const sortedDims = [...dims].sort((a, b) => b.percent - a.percent);
+      const level = LEVELS.find(lv => percent >= lv.min && percent <= lv.max) || LEVELS[LEVELS.length - 1];
+
+      return {
+        percent,
+        level,
+        dims,
+        topDims: sortedDims.slice(0, 2)
+      };
+    }
+
+    // ========================
+    // 6. 渲染结果页 + SVG 雷达图 + 个性化治疗处方
+    // ========================
+    function renderReport(report) {
+      const { percent, level, dims, topDims } = report;
+
+      // Gauge ring animation
+      const circumference = 2 * Math.PI * 72; // 452.39
+      const fg = document.getElementById("gauge-fg");
+      fg.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          fg.style.strokeDashoffset = circumference * (1 - percent / 100);
+        }, 80);
+      });
+
+      // Score count-up
+      const scoreEl = document.getElementById("score-num");
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(percent / 32));
+      const countTimer = setInterval(() => {
+        cur += step;
+        if (cur >= percent) {
+          cur = percent;
+          clearInterval(countTimer);
+        }
+        scoreEl.textContent = cur;
+      }, 24);
+
+      document.getElementById("result-level").textContent = level.title;
+      document.getElementById("result-subtitle").textContent = level.subtitle;
+      document.getElementById("result-summary").textContent = level.summary;
+
+      const tagsEl = document.getElementById("result-tags");
+      tagsEl.innerHTML = level.tags.map(t => `<span class="result-tag">${t}</span>`).join("");
+
+      // Render Radar SVG
+      document.getElementById("radar-wrap").innerHTML = buildRadarSVG(dims);
+
+      // Render Dimension Bars
+      const barsEl = document.getElementById("dim-bars");
+      barsEl.innerHTML = dims.map(d => {
+        let statusClass = "low", statusText = "健康稳固", color = "#3f8a75";
+        if (d.percent >= 67) {
+          statusClass = "high"; statusText = "高危预警"; color = "#c94b6b";
+        } else if (d.percent >= 34) {
+          statusClass = "mid"; statusText = "轻度偏高"; color = "#d88a35";
+        }
+        return `
+          <div class="dim-item">
+            <div class="dim-row-top">
+              <span class="dim-name">${d.name} (${d.percent}%)</span>
+              <span class="dim-badge ${statusClass}">${statusText}</span>
+            </div>
+            <div class="dim-track">
+              <div class="dim-fill" style="width:${d.percent}%; background:${color};"></div>
+            </div>
+            <div class="dim-desc">${d.desc}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Prescription Card (治疗建议)
+      document.getElementById("rx-title").textContent = level.rxTitle;
+      document.getElementById("rx-sub").textContent = level.rxSub;
+
+      const rootBox = document.getElementById("root-cause-box");
+      if (percent <= 20) {
+        rootBox.innerHTML = `<strong>核心评估结论：</strong>你在四个维度上的失衡风险都很低，整体保持着极佳的清醒度与独立性。以下建议重在帮你维持健康节奏、筛选更优质的亲密关系。`;
+      } else {
+        const primaryDim = topDims[0];
+        const secondDim = topDims[1];
+        const extra = secondDim && secondDim.percent >= 45
+          ? ` 其次需要注意<strong>「${secondDim.name}」(${secondDim.percent}%)</strong>。`
+          : "";
+        rootBox.innerHTML = `<strong>核心病灶定位：</strong>你最容易触发恋爱脑的源头在于<strong>「${primaryDim.name}」(${primaryDim.percent}%)</strong>——${primaryDim.cause}${extra}`;
+      }
+
+      document.getElementById("rx-urgent").innerHTML = level.urgent
+        .map((item, idx) => `<li><span class="rx-num">${idx + 1}</span><div>${item}</div></li>`)
+        .join("");
+
+      // Combine tailored daily tips from top 2 highest dimensions
+      const dailyList = [];
+      if (percent <= 20) {
+        dailyList.push(
+          "<b>每周保留一次深度独处时光</b>：持续滋养属于自己的精神花园，这是你高配得感的源泉。",
+          "<b>练习“温和而坚定”地表达脆弱</b>：清醒不等于硬扛，遇到靠谱的人可以适当展示真实情绪。",
+          "<b>坚持观察行动而非只看热度</b>：用时间检验人品，把精力留给长期情绪稳定、言行一致的人。"
+        );
+      } else {
+        dailyList.push(...topDims[0].dailyTips.slice(0, 2));
+        if (topDims[1] && topDims[1].percent >= 34) {
+          dailyList.push(topDims[1].dailyTips[0]);
+        } else {
+          dailyList.push(topDims[0].dailyTips[2]);
+        }
+      }
+      document.getElementById("rx-daily").innerHTML = dailyList
+        .map((item, idx) => `<li><span class="rx-num">${idx + 1}</span><div>${item}</div></li>`)
+        .join("");
+
+      document.getElementById("rx-long").innerHTML = level.long
+        .map((item, idx) => `<li><span class="rx-num">${idx + 1}</span><div>${item}</div></li>`)
+        .join("");
+
+      // Interactive Checklist
+      const checkWrap = document.getElementById("checklist-items");
+      checkWrap.innerHTML = level.checklist.map((text, i) => `
+        <label class="check-item" data-idx="${i}">
+          <input type="checkbox" />
+          <span>${text}</span>
+        </label>
+      `).join("");
+
+      const updateCheckProgress = () => {
+        const boxes = checkWrap.querySelectorAll("input[type='checkbox']");
+        let checked = 0;
+        boxes.forEach(cb => {
+          const parent = cb.closest(".check-item");
+          if (cb.checked) {
+            checked++;
+            parent.classList.add("checked");
+          } else {
+            parent.classList.remove("checked");
+          }
+        });
+        const prog = document.getElementById("check-progress");
+        prog.textContent = checked === boxes.length
+          ? `🎉 太棒了！已立下全部 ${boxes.length} 个清醒约定`
+          : `已立下 ${checked} / ${boxes.length} 个清醒约定`;
+      };
+      checkWrap.querySelectorAll("input").forEach(cb => cb.addEventListener("change", updateCheckProgress));
+      updateCheckProgress();
+
+      // Quote
+      currentQuoteIdx = Math.floor(Math.random() * QUOTES.length);
+      document.getElementById("quote-text").textContent = "“" + QUOTES[currentQuoteIdx] + "”";
+    }
+
+    function buildRadarSVG(dims) {
+      const size = 230;
+      const cx = size / 2;
+      const cy = size / 2;
+      const maxR = 72;
+      // 4 axes: top, right, bottom, left
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+
+      const pointAt = (angle, ratio) => [
+        cx + Math.cos(angle) * maxR * ratio,
+        cy + Math.sin(angle) * maxR * ratio
+      ];
+
+      // Grid rings
+      const rings = [0.25, 0.5, 0.75, 1].map(r => {
+        const pts = angles.map(a => pointAt(a, r).map(n => n.toFixed(1)).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="${r === 1 ? '#fff7f9' : 'none'}" stroke="#ecd7de" stroke-width="1" />`;
+      }).join("");
+
+      // Axes lines
+      const axes = angles.map(a => {
+        const [x, y] = pointAt(a, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ecd7de" stroke-width="1" />`;
+      }).join("");
+
+      // Data polygon (minimum visual radius 0.14 so 0% is still visible as a tiny neat diamond)
+      const dataPts = dims.map((d, idx) => pointAt(angles[idx], Math.max(0.14, d.percent / 100)));
+      const polyPoints = dataPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const dots = dataPts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#c94b6b" stroke="#fff" stroke-width="2" />`).join("");
+
+      // Labels
+      const labelPos = [
+        { x: cx, y: cy - maxR - 14, anchor: "middle" },
+        { x: cx + maxR + 10, y: cy + 4, anchor: "start" },
+        { x: cx, y: cy + maxR + 20, anchor: "middle" },
+        { x: cx - maxR - 10, y: cy + 4, anchor: "end" }
+      ];
+      const labels = dims.map((d, idx) => {
+        const pos = labelPos[idx];
+        return `<text x="${pos.x}" y="${pos.y}" text-anchor="${pos.anchor}" font-size="11.5" font-weight="600" fill="#685860">${d.short}</text>`;
+      }).join("");
+
+      return `
+        <svg width="230" height="230" viewBox="0 0 230 230" role="img" aria-label="四维恋爱脑雷达图">
+          ${rings}
+          ${axes}
+          <polygon points="${polyPoints}" fill="rgba(201, 75, 107, 0.22)" stroke="#c94b6b" stroke-width="2.2" stroke-linejoin="round" />
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    // ========================
+    // 7. 复制文本 & 生成结果海报 PNG
+    // ========================
+    function copyReportText() {
+      if (!lastReport) return;
+      const { percent, level, dims, topDims } = lastReport;
+      const dimLine = dims.map(d => `${d.name}${d.percent}%`).join(" / ");
+      const stripHtml = s => s.replace(/<[^>]+>/g, "");
+      const text = [
+        `🩺【恋爱脑深度诊断报告】`,
+        `我的恋爱脑浓度：${percent}%`,
+        `诊断等级：${level.title}（${level.subtitle}）`,
+        `四维得分：${dimLine}`,
+        `主要提醒：${percent <= 20 ? "继续保持人间清醒！" : "重点关注「" + topDims[0].name + "」"}`,
+        `💊 专属处方建议：${stripHtml(level.urgent[0])}`,
+        `✨ 今日清醒语录：${document.getElementById("quote-text").textContent}`
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("已复制诊断结果，快发给闺蜜一起测测吧！");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("已复制诊断结果！");
+    }
+
+    function downloadPoster() {
+      if (!lastReport) return;
+      const canvas = document.getElementById("poster-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const { percent, level, dims, topDims } = lastReport;
+      const stripHtml = s => s.replace(/<[^>]+>/g, "");
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#fffaf7");
+      bg.addColorStop(1, "#fae8ee");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Decorative blobs
+      ctx.fillStyle = "rgba(231, 124, 114, 0.14)";
+      ctx.beginPath(); ctx.arc(120, 120, 180, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(201, 75, 107, 0.10)";
+      ctx.beginPath(); ctx.arc(800, 260, 210, 0, Math.PI * 2); ctx.fill();
+
+      // Main white card
+      roundRect(ctx, 56, 56, W - 112, H - 112, 36);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(201, 75, 107, 0.22)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Header badge
+      ctx.fillStyle = "#fde8ee";
+      roundRect(ctx, 295, 102, 310, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = "#a63553";
+      ctx.font = "bold 20px 'Microsoft YaHei', 'PingFang SC', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("恋爱脑深度诊断报告", W / 2, 131);
+
+      // Circular Gauge
+      const gx = W / 2, gy = 285, gr = 100;
+      ctx.beginPath();
+      ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+      ctx.strokeStyle = "#f3e4e8";
+      ctx.lineWidth = 18;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(gx, gy, gr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (percent / 100));
+      ctx.strokeStyle = "#c94b6b";
+      ctx.lineWidth = 18;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      ctx.fillStyle = "#2b2126";
+      ctx.font = "bold 62px 'Microsoft YaHei', 'PingFang SC', sans-serif";
+      ctx.fillText(percent + "%", gx, gy + 14);
+      ctx.fillStyle = "#98868f";
+      ctx.font = "20px 'Microsoft YaHei', 'PingFang SC', sans-serif";
+      ctx.fillText("恋爱脑浓度", gx, gy + 50);
+
+      // Level Title
+      ctx.fillStyle = "#2b2126";
+      ctx.font = "bold 40px 'Songti SC', 'Microsoft YaHei', serif";
+      ctx.fillText(level.title, W / 2, 452);
+
+      ctx.fillStyle = "#c94b6b";
+      ctx.font = "600 22px 'Microsoft YaHei', 'PingFang SC', sans-serif";
+      ctx.fillText(level.subtitle, W / 2, 494);
+
+      // 4 Dimensions bars
+      ctx.textAlign = "left";
+      let y = 550;
+      dims.forEach(d => {
+        ctx.fillStyle = "#2b2126";
+        ctx.font = "bold 21px 'Microsoft YaHei', 'PingFang SC', sans-serif";
+        ctx.fillText(d.name, 110, y);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = d.percent >= 67 ? "#c94b6b" : d.percent >= 34 ? "#c77d2b" : "#3f8a75";
+        ctx.fillText(d.percent + "%", W - 110, y);
+        ctx.textAlign = "left";
+
+        roundRect(ctx, 110, y + 14, W - 220, 14, 7);
+        ctx.fillStyle = "#f5ebee";
+        ctx.fill();
+
+        const fillW = Math.max(14, (W - 220) * (d.percent / 100));
+        roundRect(ctx, 110, y + 14, fillW, 14, 7);
+        ctx.fillStyle = d.percent >= 67 ? "#c94b6b" : d.percent >= 34 ? "#d88a35" : "#3f8a75";
+        ctx.fill();
+
+        y += 66;
+      });
+
+      // Prescription Box
+      const rxTop = 830;
+      roundRect(ctx, 100, rxTop, W - 200, 250, 22);
+      ctx.fillStyle = "#f3faf7";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(63, 138, 117, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#2f6f5e";
+      ctx.font = "bold 24px 'Microsoft YaHei', 'PingFang SC', sans-serif";
+      ctx.fillText("℞ 专属康复处方 · " + level.rxTitle, 132, rxTop + 46);
+
+      ctx.fillStyle = "#4d4046";
+      ctx.font = "20px 'Microsoft YaHei', 'PingFang SC', sans-serif";
+      const tip1 = "1. " + stripHtml(level.urgent[0]);
+      const tip2 = "2. " + (percent <= 20 ? stripHtml(level.long[0]) : stripHtml(topDims[0].dailyTips[0]));
+      let ty = wrapText(ctx, tip1, 132, rxTop + 88, W - 264, 32, 3);
+      wrapText(ctx, tip2, 132, ty + 16, W - 264, 32, 3);
+
+      // Footer quote
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#7a6870";
+      ctx.font = "italic 20px 'Songti SC', 'Microsoft YaHei', serif";
+      const q = document.getElementById("quote-text").textContent;
+      wrapTextCenter(ctx, q, W / 2, 1132, W - 200, 30);
+
+      const link = document.createElement("a");
+      link.download = `恋爱脑诊断报告-${percent}分.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("结果海报已开始下载！");
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      let line = "";
+      let lineCount = 0;
+      for (let i = 0; i < text.length; i++) {
+        const testLine = line + text[i];
+        if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+          lineCount++;
+          if (lineCount >= maxLines) {
+            ctx.fillText(line.slice(0, -1) + "…", x, y);
+            return y + lineHeight;
+          }
+          ctx.fillText(line, x, y);
+          line = text[i];
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    function wrapTextCenter(ctx, text, cx, y, maxWidth, lineHeight) {
+      let line = "";
+      for (let i = 0; i < text.length; i++) {
+        const testLine = line + text[i];
+        if (ctx.measureText(testLine).width > maxWidth && line !== "") {
+          ctx.fillText(line, cx, y);
+          line = text[i];
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) ctx.fillText(line, cx, y);
+    }
+
+    // ========================
+    // 8. 事件绑定
+    // ========================
+    document.getElementById("btn-start").addEventListener("click", () => {
+      currentIndex = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion(0, false);
+      showScreen("quiz");
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion(currentIndex, true);
+      }
+    });
+
+    document.getElementById("btn-next-quote").addEventListener("click", () => {
+      currentQuoteIdx = (currentQuoteIdx + 1) % QUOTES.length;
+      document.getElementById("quote-text").textContent = "“" + QUOTES[currentQuoteIdx] + "”";
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", copyReportText);
+    document.getElementById("btn-poster").addEventListener("click", downloadPoster);
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      currentIndex = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      showScreen("welcome");
+    });
+  </script>
+</body>
+</html>
