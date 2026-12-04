@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>恋爱脑深度诊断室 · 清醒指数测试与康复处方</title>
+  <title>趣味测试站 · 恋爱脑、智力挑战与财运自测</title>
   <style>
     :root {
       --bg-top: #fffaf7;
@@ -371,12 +371,6 @@
 
     .question-box {
       min-height: 360px;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .question-box.switching {
-      opacity: 0;
-      transform: translateX(10px);
     }
 
     .question-title {
@@ -1003,6 +997,17 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    .quiz-menu { display: grid; gap: 12px; }
+    .quiz-menu .btn { flex-wrap: wrap; justify-content: space-between; text-align: left; }
+    .quiz-menu small { font-weight: 400; }
+    .menu-back { margin-top: 16px; }
+    .extra-score { font-size: clamp(36px, 9vw, 56px); font-weight: 800; color: var(--primary-dark); }
+    .extra-review summary { cursor: pointer; color: var(--primary-dark); font-weight: 700; }
+    .extra-review ol { padding-left: 1.5em; }
+    .extra-review li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .extra-review p { color: var(--ink-secondary); }
+    .quiz-footer { flex-wrap: wrap; gap: 8px; }
+
     @media (max-width: 640px) {
       body {
         padding: 14px 12px 44px;
@@ -1036,15 +1041,26 @@
   <div class="app-shell">
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-dot">醒</span>
-        <span>恋爱脑深度诊断室</span>
+        <span class="brand-dot">测</span>
+        <span>趣味测试站</span>
       </div>
-      <span class="top-tag">自我觉察 · 情感处方</span>
+      <span class="top-tag">三项测试 · 本地作答</span>
     </header>
 
     <main class="card">
+      <section id="screen-home" class="screen active">
+        <div class="hero-badge">今天想测哪一项？</div>
+        <h1 class="hero-title">用几分钟<span>认识自己</span></h1>
+        <p class="hero-desc">从恋爱选择、逻辑推理到金钱习惯。选一个主题开始，答题和评分都在当前页面完成。</p>
+        <nav class="quiz-menu" aria-label="选择测试">
+          <button type="button" class="btn btn-primary" data-open-quiz="love"><span>💗 恋爱脑测试</span><small>12 题 · 四维画像与清醒处方</small></button>
+          <button type="button" class="btn btn-secondary" data-open-quiz="intelligence"><span>🧠 智力挑战</span><small>25 题 · 五类推理与逐题解析</small></button>
+          <button type="button" class="btn btn-secondary" data-open-quiz="fortune"><span>💰 财运自测</span><small>25 题 · 五维财务习惯画像</small></button>
+        </nav>
+      </section>
+
       <!-- 1. Welcome Screen -->
-      <section id="screen-welcome" class="screen active">
+      <section id="screen-welcome" class="screen">
         <div class="hero-badge">🩺 12道真实恋爱场景 · 四维画像 + 对症治疗处方</div>
         <h1 class="hero-title">测一测你的<span>「恋爱脑」</span>浓度有多高？</h1>
         <p class="hero-desc">
@@ -1092,6 +1108,16 @@
         <button class="btn btn-primary btn-full" id="btn-start">
           开始诊断我的恋爱脑指数 →
         </button>
+        <button type="button" class="btn btn-ghost menu-back" data-go-home>← 返回测试首页</button>
+      </section>
+
+      <section id="screen-extra-welcome" class="screen">
+        <div class="hero-badge" id="extra-badge"></div>
+        <h1 class="hero-title" id="extra-title"></h1>
+        <p class="hero-desc" id="extra-intro"></p>
+        <p class="meta-strip" id="extra-notice"></p>
+        <button type="button" class="btn btn-primary btn-full" id="btn-start-extra">开始测试 →</button>
+        <button type="button" class="btn btn-ghost menu-back" data-go-home>← 返回测试首页</button>
       </section>
 
       <!-- 2. Quiz Screen -->
@@ -1107,14 +1133,15 @@
         </div>
 
         <div class="question-box" id="question-box">
-          <h2 class="question-title" id="question-title"></h2>
-          <p class="question-sub">请凭第一直觉选择最符合你真实状态的选项（没有标准答案）</p>
+          <h2 class="question-title" id="question-title" aria-live="polite"></h2>
+          <p class="question-sub" id="question-sub"></p>
           <div class="options-list" id="options-list"></div>
         </div>
 
         <div class="quiz-footer">
           <button class="btn btn-ghost" id="btn-prev">← 上一题</button>
           <span class="quiz-hint">点击选项后自动进入下一题</span>
+          <button type="button" class="btn btn-ghost" id="btn-quiz-home" data-go-home>结束并返回首页</button>
         </div>
       </section>
 
@@ -1239,11 +1266,32 @@
           <button class="btn btn-secondary" id="btn-poster">🖼 保存结果海报</button>
           <button class="btn btn-secondary btn-restart" id="btn-restart">↻ 重新测试一次</button>
         </div>
+        <button type="button" class="btn btn-ghost btn-full menu-back" id="btn-love-result-home" data-go-home>返回测试首页</button>
 
         <p class="disclaimer">
           温馨提示：本测试用于亲密关系中的自我觉察与娱乐参考，不构成专业心理医疗诊断。<br />
           真正健康的爱，是你在爱别人的同时，依然把 100% 的底气留给自己。
         </p>
+      </section>
+
+      <section id="screen-extra-result" class="screen">
+        <div class="result-hero">
+          <div class="report-stamp" id="extra-report-title"></div>
+          <div class="extra-score" id="extra-score"></div>
+          <h2 class="result-level" id="extra-level"></h2>
+          <p class="result-summary" id="extra-summary"></p>
+        </div>
+        <div class="section-block">
+          <div class="section-head"><h3 class="section-title" id="extra-dim-title"></h3></div>
+          <div class="dim-bars" id="extra-bars"></div>
+        </div>
+        <details class="section-block extra-review" id="extra-review" hidden>
+          <summary>查看 25 题的答案与解析</summary>
+          <ol id="extra-review-list"></ol>
+        </details>
+        <button type="button" class="btn btn-primary btn-full menu-back" id="btn-retry-extra">↻ 重新测试</button>
+        <button type="button" class="btn btn-ghost btn-full menu-back" id="btn-extra-result-home" data-go-home>返回测试首页</button>
+        <p class="disclaimer" id="extra-disclaimer"></p>
       </section>
     </main>
   </div>
@@ -1567,22 +1615,138 @@
       "先成为自己最稳固的靠山，再迎接那个与你并肩同行的伴侣。"
     ];
 
+    // 智力题按题型交错呈现，每类五题；答案用从 0 开始的选项下标记录。
+    const INTELLIGENCE_DIMENSIONS = {
+      sequence: { name: "规律识别", tip: "尝试列出相邻两项的差、比值，或把奇数位和偶数位拆开看。" },
+      arithmetic: { name: "数量推理", tip: "先写清单位、总量和变化量，再动手算。" },
+      logic: { name: "演绎逻辑", tip: "区分「一定」「可能」和「不能确定」，试着找反例。" },
+      verbal: { name: "语言推理", tip: "先用一句话概括词语之间的关系，再把同一句话套到选项上。" },
+      spatial: { name: "空间与组合", tip: "画图、标方向，或按有序规则列出所有可能性。" }
+    };
+
+    const INTELLIGENCE_QUESTIONS = [
+      ["sequence", "2、5、10、17、26，下一项是什么？", ["35", "37", "39", "42"], 1, "各项依次为 1²+1 到 5²+1，下一项为 6²+1=37。"],
+      ["arithmetic", "同样效率下，3 台机器 6 分钟做 18 件零件。5 台机器 4 分钟做几件？", ["12 件", "16 件", "18 件", "20 件"], 3, "每台每分钟做 18÷(3×6)=1 件，5×4=20 件。"],
+      ["logic", "所有红盒子都有锁。桌上这个盒子没有锁。一定能推出什么？", ["它不是红盒子", "它一定是蓝盒子", "所有有锁的盒子都是红色", "桌上没有红盒子"], 0, "红盒子必有锁；一个具体盒子没锁，就不能是红盒子。"],
+      ["verbal", "温度计之于温度，如同秒表之于什么？", ["速度", "距离", "时间", "日期"], 2, "两者都是测量工具；秒表测量经过的时间。"],
+      ["spatial", "面朝北，右转 90°，再左转 180°，最后右转 90°，现在朝哪？", ["东", "北", "西", "南"], 1, "朝向依次为北→东→西→北。"],
+      ["sequence", "1、4、2、8、3、12、4，下一项是什么？", ["5", "14", "16", "20"], 2, "奇数位是 1、2、3、4；偶数位是 4、8、12、16。"],
+      ["arithmetic", "同一件商品先涨价 20%，再按新价格打八折。和原价相比如何？", ["不变", "低 4%", "高 4%", "低 8%"], 1, "设原价为 100，涨到 120，再乘 0.8 得到 96。"],
+      ["logic", "甲比乙早到，丙比乙晚到，丁比甲早到。谁第二个到？", ["丁", "乙", "丙", "甲"], 3, "到达顺序只能是丁、甲、乙、丙。"],
+      ["verbal", "目录之于书籍，如同地图之于什么？", ["区域", "纸张", "图例", "比例尺"], 0, "目录帮助定位书里的内容，地图帮助定位区域里的地点。"],
+      ["spatial", "正方形纸沿一条对角线对折，在远离折痕和边缘的位置打一个孔。展开后有几个孔？", ["1 个", "3 个", "2 个", "4 个"], 2, "对折后有两层纸；离开折痕打穿两层，展开后得到两个对称的孔。"],
+      ["sequence", "81、27、9、3，下一项是什么？", ["0", "2", "6", "1"], 3, "每一项都是前一项除以 3，下一项是 1。"],
+      ["arithmetic", "5 个数的平均数是 12，去掉一个数后，剩下 4 个的平均数是 10。去掉的数是多少？", ["20", "12", "10", "18"], 0, "原来的总和是 60，剩下的总和是 40，差为 20。"],
+      ["logic", "只有带通行证的人才能进入档案室。小林带了通行证。能确定小林已经进入档案室吗？", ["一定进了", "一定没进", "不能确定", "只要没进就一定没带证"], 2, "带证是进入的必要条件，不等于已经进入。"],
+      ["verbal", "下列哪一项与「不是所有报名者都通过了」意思相同？", ["没有人通过", "至少一位报名者没通过", "只有一位报名者通过", "至少一位报名者通过"], 1, "否定「所有人都通过」，只要求至少存在一个没通过的报名者。"],
+      ["spatial", "4 个人排成一列。指定其中一人必须站最前面，其余人任意排列，有几种排法？", ["3 种", "4 种", "12 种", "6 种"], 3, "首位固定，后三位有 3×2×1=6 种排列。"],
+      ["sequence", "1、2、6、24、120，下一项是什么？", ["720", "240", "600", "840"], 0, "相邻两项依次乘 2、3、4、5，下一项乘 6，得到 720。"],
+      ["arithmetic", "盒里只有 3 颗红球和 2 颗蓝球。随机摸出两颗，不放回，两颗都是蓝球的概率是多少？", ["1/5", "2/5", "1/4", "1/10"], 3, "先摸到蓝球的概率是 2/5，再摸到剩下蓝球的概率是 1/4，相乘为 1/10。"],
+      ["logic", "甲、乙恰有一人拿了钥匙。甲说「我拿了」，乙说「甲没拿」。另知乙说的是假话。谁拿了钥匙？", ["乙", "甲", "两人都拿了", "无法确定"], 1, "乙所说的「甲没拿」为假，因此甲拿了钥匙。"],
+      ["verbal", "序言先于正文，并为正文作铺垫。哪组事物也有这样的关系？", ["书与书架", "结论与引言", "热身与比赛", "落幕与开场"], 2, "热身先于比赛，并为比赛作准备。"],
+      ["spatial", "走方格，从左下角到右上角，恰好要向右 2 步、向上 2 步。只能右走或上走，共有几条路线？", ["6 条", "4 条", "8 条", "12 条"], 0, "四步中选两步向右，其余向上，共有 6 种走法。"],
+      ["sequence", "3、4、7、12、19，下一项是什么？", ["27", "28", "29", "30"], 1, "相邻两项的差是 1、3、5、7，接着加 9，得到 28。"],
+      ["arithmetic", "去程速度 60 千米/小时，返程走同一条路，速度 40 千米/小时。往返平均速度是多少？", ["48 千米/小时", "50 千米/小时", "52 千米/小时", "45 千米/小时"], 0, "假设单程 120 千米，往返 240 千米共用 2+3=5 小时，平均 48 千米/小时。"],
+      ["logic", "三个按钮恰有一个能开灯。按红色不能开灯；如果蓝色不能开灯，绿色一定能开灯。现在知道绿色不能开灯。哪个能开灯？", ["红色", "绿色", "无法确定", "蓝色"], 3, "绿色不能开灯，所以「蓝色不能开灯」不成立；红色也已被排除。"],
+      ["verbal", "规章之于约束，如同指南之于什么？", ["惩罚", "记录", "指引", "保密"], 2, "约束是规章的一项主要作用，指引是指南的主要作用。"],
+      ["spatial", "把大立方体的 6 个面都染色，再切成 3×3×3 个等大的小立方体。恰有两个面被染色的小立方体有多少个？", ["8 个", "12 个", "6 个", "18 个"], 1, "恰有两面着色的是棱上的中间一块，不包括顶点。大立方体有 12 条棱。"]
+    ].map(([dim, title, choices, correct, explanation]) => ({
+      dim, title, options: choices.map((text, i) => ({ text, score: Number(i === correct) })), correct, explanation
+    }));
+
+    const FORTUNE_DIMENSIONS = {
+      budget: { name: "预算掌控", tip: "从一周记账开始，只记必要、可调整和偶发三类支出。" },
+      buffer: { name: "储备韧性", tip: "先留一个应急账户，从自己能负担的小额、持续储备做起。" },
+      opportunity: { name: "机会识别", tip: "遇到机会时，先写清收益来源、时间成本和退出条件，再决定是否尝试。" },
+      risk: { name: "风险防护", tip: "转账或签约前核验主体和合同，警惕催你马上付款或承诺保赚的说法。" },
+      steady: { name: "长期执行", tip: "把一个财务目标拆成可调整的小步骤，每月找一天复盘。" }
+    };
+
+    const FORTUNE_QUESTIONS = [
+      ["budget", "一笔收入到账后，我会先为必要支出留出预算。"],
+      ["buffer", "我会为突发的必要开支单独留一笔可随时动用的钱。"],
+      ["opportunity", "看到新的兼职或增收机会，我会先核实工作内容和报酬条件。"],
+      ["risk", "有人推荐一个承诺「稳赚不赔」的项目时，我会先追问风险和资金去向。"],
+      ["steady", "我会为一个财务目标设置阶段里程碑，定期看进度。"],
+      ["budget", "购物车里有可买可不买的东西时，我会先回看当月预算。"],
+      ["buffer", "知道未来几个月有大额必要支出时，我会提前分批留钱。"],
+      ["opportunity", "尝试副业前，我会把交通、设备和耗费的时间也算进成本。"],
+      ["risk", "收到熟人在新账号发来的紧急借款消息时，我会用原有方式确认。"],
+      ["steady", "财务计划遇到一次挫折时，我会缩小目标继续，而不是整个放弃。"],
+      ["budget", "我会定期核对账单，找出不再使用的订阅或重复扣款。"],
+      ["buffer", "动用了应急储备后，我会在能力允许时制定补回计划。"],
+      ["opportunity", "如果想尝试新项目，我会先做一次投入可控的小试验。"],
+      ["risk", "签署分期合约前，我会确认总费用和提前结束的条件。"],
+      ["steady", "收入变化后，我会重新调整储蓄或还款节奏。"],
+      ["budget", "买日用品遇到满减时，我会比较实际需付总额，不为凑单多买。"],
+      ["buffer", "我会盘点收入短暂停止时有哪些支出不能拖延。"],
+      ["opportunity", "看到一门可用来增收的技能时，我会先查真实岗位或客户需求。"],
+      ["risk", "收到自称客服的退款链接，我会从官方应用或网站独立核实。"],
+      ["steady", "我会定期回看哪些消费或储蓄规则真正适合自己。"],
+      ["budget", "月度支出超出预期时，我会区分是偶发事件，还是日常预算估少了。"],
+      ["buffer", "我会把备用金与用于日常购物的钱分开，以免无意花掉。"],
+      ["opportunity", "有多个可选项目时，我会比较净收入、稳定性和占用的时间。"],
+      ["risk", "准备投入一笔钱时，我会先确认最坏情况下自己能承受多少损失。"],
+      ["steady", "完成一项储蓄或还款目标后，我会为下一阶段明确一个优先事项。"]
+    ].map(([dim, title]) => ({
+      dim, title,
+      options: ["几乎不会", "偶尔会", "经常会", "几乎每次都这样做"].map((text, score) => ({ text, score }))
+    }));
+
+    const EXTRA_QUIZZES = {
+      intelligence: {
+        title: "25 题智力挑战",
+        badge: "🧠 逻辑、数感、语言、规律和空间",
+        intro: "每题只有一个正确答案。不限时，建议独立作答；交卷后会显示各题型正确数，也可以回看每道题的解析。",
+        notice: "这是趣味推理练习，不是标准化智商（IQ）测验。",
+        prompt: "请选择一个最符合题意的答案。",
+        dimTitle: "五类推理表现",
+        questions: INTELLIGENCE_QUESTIONS,
+        dimensions: INTELLIGENCE_DIMENSIONS,
+        levels: ["先熟悉题型", "推理热身中", "推理表现扎实", "推理挑战高手"]
+      },
+      fortune: {
+        title: "25 题财运自测",
+        badge: "💰 预算、储备、机会、风险和执行",
+        intro: "从日常消费和财务决策出发，看看哪些习惯能帮你把握机会。请按最近三个月的实际表现作答；没遇到的情境，可按最接近自己的一贯做法选。",
+        notice: "结果仅反映自评习惯，不预测财运、收入或投资回报。",
+        prompt: "请选择最符合你真实做法的频率。",
+        dimTitle: "五维财务习惯画像",
+        questions: FORTUNE_QUESTIONS,
+        dimensions: FORTUNE_DIMENSIONS,
+        levels: ["起步整理型", "习惯养成型", "稳步积累型", "稳健经营型"]
+      }
+    };
+
     // ========================
     // 3. 状态管理
     // ========================
+    const LOVE_QUIZ = {
+      questions: QUESTIONS,
+      dimensions: DIMENSIONS,
+      prompt: "请凭第一直觉选择最符合你真实状态的选项（没有标准答案）"
+    };
+    const byId = id => document.getElementById(id);
+    let activeQuiz = LOVE_QUIZ;
     let currentIndex = 0;
-    let answers = new Array(QUESTIONS.length).fill(null);
+    let answers = [];
+    let advanceTimer = null;
     let lastReport = null;
     let currentQuoteIdx = 0;
 
     const screens = {
+      home: document.getElementById("screen-home"),
       welcome: document.getElementById("screen-welcome"),
+      extraWelcome: document.getElementById("screen-extra-welcome"),
       quiz: document.getElementById("screen-quiz"),
       analyzing: document.getElementById("screen-analyzing"),
-      result: document.getElementById("screen-result")
+      result: document.getElementById("screen-result"),
+      extraResult: document.getElementById("screen-extra-result")
     };
 
     function showScreen(name) {
+      clearTimeout(advanceTimer);
+      advanceTimer = null;
       Object.values(screens).forEach(el => el.classList.remove("active"));
       screens[name].classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1601,61 +1765,119 @@
     // ========================
     // 4. 答题流程
     // ========================
-    function renderQuestion(index, animate = false) {
-      const q = QUESTIONS[index];
-      const box = document.getElementById("question-box");
-      const updateDOM = () => {
-        document.getElementById("quiz-dim-label").textContent = "评估维度 · " + DIMENSIONS[q.dim].name;
-        document.getElementById("quiz-current").textContent = index + 1;
-        document.getElementById("quiz-total").textContent = QUESTIONS.length;
-        document.getElementById("progress-fill").style.width = ((index + 1) / QUESTIONS.length * 100) + "%";
-        document.getElementById("question-title").textContent = `${index + 1}. ${q.title}`;
-        document.getElementById("btn-prev").style.visibility = index === 0 ? "hidden" : "visible";
-
-        const letters = ["A", "B", "C", "D"];
-        const list = document.getElementById("options-list");
-        list.innerHTML = "";
-        q.options.forEach((opt, optIdx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "option-btn" + (answers[index] === optIdx ? " selected" : "");
-          btn.innerHTML = `
-            <span class="option-letter">${letters[optIdx]}</span>
-            <span class="option-text">${opt.text}</span>
-          `;
-          btn.addEventListener("click", () => handleSelect(index, optIdx, btn));
-          list.appendChild(btn);
-        });
-      };
-
-      if (animate) {
-        box.classList.add("switching");
-        setTimeout(() => {
-          updateDOM();
-          box.classList.remove("switching");
-        }, 160);
-      } else {
-        updateDOM();
-      }
+    function beginQuiz() {
+      currentIndex = 0;
+      answers = new Array(activeQuiz.questions.length).fill(null);
+      lastReport = null;
+      byId("question-sub").textContent = activeQuiz.prompt;
+      renderQuestion(0);
+      showScreen("quiz");
     }
 
-    let selectLock = false;
-    function handleSelect(qIdx, optIdx, btnEl) {
-      if (selectLock) return;
-      selectLock = true;
-      answers[qIdx] = optIdx;
-      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
-      btnEl.classList.add("selected");
+    function renderQuestion(index) {
+      const { questions, dimensions } = activeQuiz;
+      const q = questions[index];
+      byId("quiz-dim-label").textContent = "评估维度 · " + dimensions[q.dim].name;
+      byId("quiz-current").textContent = index + 1;
+      byId("quiz-total").textContent = questions.length;
+      byId("progress-fill").style.width = ((index + 1) / questions.length * 100) + "%";
+      byId("question-title").textContent = `${index + 1}. ${q.title}`;
+      const prev = byId("btn-prev");
+      prev.style.visibility = index === 0 ? "hidden" : "visible";
+      prev.disabled = false;
 
-      setTimeout(() => {
-        selectLock = false;
-        if (currentIndex < QUESTIONS.length - 1) {
+      const list = byId("options-list");
+      list.replaceChildren();
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const selected = answers[index] === optIdx;
+        btn.className = "option-btn" + (selected ? " selected" : "");
+        btn.setAttribute("aria-pressed", selected);
+        btn.innerHTML = `<span class="option-letter">${"ABCD"[optIdx]}</span><span class="option-text"></span>`;
+        btn.lastElementChild.textContent = opt.text;
+        btn.addEventListener("click", () => handleSelect(index, optIdx, btn));
+        list.appendChild(btn);
+      });
+    }
+
+    function handleSelect(qIdx, optIdx, btnEl) {
+      if (advanceTimer !== null || qIdx !== currentIndex) return;
+      const keepFocus = document.activeElement === btnEl;
+      answers[qIdx] = optIdx;
+      byId("options-list").querySelectorAll(".option-btn").forEach(b => {
+        b.classList.toggle("selected", b === btnEl);
+        b.setAttribute("aria-pressed", b === btnEl);
+      });
+      byId("btn-prev").disabled = true;
+
+      advanceTimer = setTimeout(() => {
+        advanceTimer = null;
+        if (currentIndex < activeQuiz.questions.length - 1) {
           currentIndex++;
-          renderQuestion(currentIndex, true);
-        } else {
+          renderQuestion(currentIndex);
+          if (keepFocus && document.activeElement === document.body) {
+            byId("options-list").firstElementChild.focus({ preventScroll: true });
+          }
+        } else if (activeQuiz === LOVE_QUIZ) {
           startAnalyzing();
+        } else {
+          renderExtraReport(activeQuiz, answers);
+          showScreen("extraResult");
         }
       }, 240);
+    }
+
+    function computeExtraReport(quiz, responses) {
+      const dims = Object.fromEntries(Object.entries(quiz.dimensions).map(([key, dim]) => [key, { ...dim, points: 0, max: 0 }]));
+      quiz.questions.forEach((q, idx) => {
+        dims[q.dim].points += q.options[responses[idx]].score;
+        dims[q.dim].max += Math.max(...q.options.map(option => option.score));
+      });
+      const breakdown = Object.values(dims);
+      const points = breakdown.reduce((sum, d) => sum + d.points, 0);
+      const max = breakdown.reduce((sum, d) => sum + d.max, 0);
+      const ratio = points / max;
+      const level = quiz.levels[ratio >= 0.88 ? 3 : ratio >= 0.68 ? 2 : ratio >= 0.4 ? 1 : 0];
+      return { breakdown, points, max, ratio, level };
+    }
+
+    function renderExtraReport(quiz, responses) {
+      const { breakdown, points, max, ratio, level } = computeExtraReport(quiz, responses);
+      const intelligence = quiz === EXTRA_QUIZZES.intelligence;
+      const focus = [...breakdown].sort((a, b) => a.points / a.max - b.points / b.max)[0];
+      byId("extra-report-title").textContent = quiz.title + " · 结果";
+      byId("extra-score").textContent = intelligence ? `${points} / ${max}` : `${Math.round(ratio * 100)} / 100`;
+      byId("extra-level").textContent = level;
+      byId("extra-summary").textContent = points === max
+        ? (intelligence ? "这组题全部答对。可以打开解析，对照你自己的解法。" : "你自评在五个维度里都很稳定。继续用适合自己的节奏积累即可。")
+        : intelligence ? `答对 ${points} 题。可先练习「${focus.name}」：${focus.tip}`
+          : `可以先从「${focus.name}」做一个小调整：${focus.tip}`;
+      byId("extra-dim-title").textContent = quiz.dimTitle;
+      byId("extra-bars").innerHTML = breakdown.map(d => {
+        const percent = Math.round(d.points / d.max * 100);
+        const score = intelligence ? `${d.points} / ${d.max}` : `${percent} / 100`;
+        return `<div class="dim-item">
+          <div class="dim-row-top"><span class="dim-name">${d.name}</span><span>${score}</span></div>
+          <div class="dim-track"><div class="dim-fill" style="width:${percent}%;background:var(--sage)"></div></div>
+          <div class="dim-desc">${d.tip}</div>
+        </div>`;
+      }).join("");
+      const review = byId("extra-review");
+      review.hidden = !intelligence;
+      review.open = false;
+      byId("extra-review-list").replaceChildren(...(intelligence ? quiz.questions.map((q, i) => {
+        const item = document.createElement("li");
+        const question = document.createElement("strong");
+        const comparison = document.createElement("p");
+        const explanation = document.createElement("p");
+        question.textContent = q.title;
+        comparison.textContent = `${q.correct === responses[i] ? "答对" : "答错"} · 你的选择：${q.options[responses[i]].text} · 正确答案：${q.options[q.correct].text}`;
+        explanation.textContent = q.explanation;
+        item.append(question, comparison, explanation);
+        return item;
+      }) : []));
+      byId("extra-disclaimer").textContent = quiz.notice;
     }
 
     function startAnalyzing() {
@@ -2132,17 +2354,33 @@
     // ========================
     // 8. 事件绑定
     // ========================
-    document.getElementById("btn-start").addEventListener("click", () => {
-      currentIndex = 0;
-      answers = new Array(QUESTIONS.length).fill(null);
-      renderQuestion(0, false);
-      showScreen("quiz");
+    document.querySelectorAll("[data-open-quiz]").forEach(button => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.openQuiz;
+        activeQuiz = EXTRA_QUIZZES[key] || LOVE_QUIZ;
+        if (activeQuiz === LOVE_QUIZ) {
+          showScreen("welcome");
+        } else {
+          byId("extra-badge").textContent = activeQuiz.badge;
+          byId("extra-title").textContent = activeQuiz.title;
+          byId("extra-intro").textContent = activeQuiz.intro;
+          byId("extra-notice").textContent = activeQuiz.notice;
+          showScreen("extraWelcome");
+        }
+      });
     });
 
+    document.querySelectorAll("[data-go-home]").forEach(button => {
+      button.addEventListener("click", () => showScreen("home"));
+    });
+    byId("btn-start").addEventListener("click", beginQuiz);
+    byId("btn-start-extra").addEventListener("click", beginQuiz);
+    byId("btn-retry-extra").addEventListener("click", beginQuiz);
+
     document.getElementById("btn-prev").addEventListener("click", () => {
-      if (currentIndex > 0) {
+      if (advanceTimer === null && currentIndex > 0) {
         currentIndex--;
-        renderQuestion(currentIndex, true);
+        renderQuestion(currentIndex);
       }
     });
 
@@ -2155,8 +2393,6 @@
     document.getElementById("btn-poster").addEventListener("click", downloadPoster);
 
     document.getElementById("btn-restart").addEventListener("click", () => {
-      currentIndex = 0;
-      answers = new Array(QUESTIONS.length).fill(null);
       showScreen("welcome");
     });
   </script>
